@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuoteBoosters — Connexion</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth">
+    <h1 class="logo">❝ QuoteBoosters</h1>
+    <p class="muted">Ouvrez des boosters, collectionnez des citations.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-mode="login" role="tab">Connexion</button>
+      <button type="button" class="tab" data-mode="register" role="tab">Inscription</button>
+    </div>
+
+    <form id="auth-form" class="panel" novalidate>
+      <label>Pseudo
+        <input name="username" required minlength="3" maxlength="32" autocomplete="username" autofocus>
+      </label>
+      <label>Mot de passe
+        <input name="password" type="password" required minlength="6" autocomplete="current-password">
+      </label>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button type="submit" class="btn btn--primary btn--block">Se connecter</button>
+    </form>
+  </main>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

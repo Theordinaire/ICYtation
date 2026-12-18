@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuoteBoosters — Collection</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="app.html">❝ QuoteBoosters</a>
+    <nav>
+      <a href="app.html">Boosters</a>
+      <a href="collection.html" class="active" aria-current="page">Collection</a>
+    </nav>
+    <div class="topbar__right">
+      <span class="balance" data-balance>…</span>
+      <span class="muted" data-username></span>
+      <button type="button" class="btn btn--ghost btn--small" data-logout>Déconnexion</button>
+    </div>
+  </header>
+  <main class="layout">
+    <div class="columns">
+      <section class="panel">
+        <h2>Progression <span id="progress-total" class="muted"></span></h2>
+        <ul id="progress" class="progress-list"></ul>
+      </section>
+      <aside class="panel">
+        <h2>Taux de drop</h2>
+        <ul id="drop-rates" class="rates"></ul>
+      </aside>
+    </div>
+
+    <section>
+      <div class="toolbar">
+        <div id="filters" class="filters" role="group" aria-label="Filtrer par rareté"></div>
+        <label class="check"><input id="owned-only" type="checkbox"> Possédées uniquement</label>
+      </div>
+      <div id="grid" class="grid"><p class="muted">Chargement…</p></div>
+    </section>
+  </main>
+  <script type="module" src="js/collection.js"></script>
+</body>
+</html>

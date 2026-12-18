@@ -7,6 +7,8 @@ Application web d'ouverture de **boosters de citations** : chaque booster contie
 - **Front** : HTML / CSS / JavaScript vanilla servis par l'API (`wwwroot`), sans outil de build
 - **Tests** : xUnit
 
+Vous rejoignez le projet ? Lisez [CONTRIBUTING.md](CONTRIBUTING.md) : installation rapide avec `setup-once.ps1`, branches, pull requests et migrations.
+
 ## Structure
 
 ```

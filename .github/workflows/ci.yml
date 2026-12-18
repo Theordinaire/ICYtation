@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build, tests et migrations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restaurer les dépendances et outils
+        run: |
+          dotnet restore QuoteBoosters.sln
+          dotnet tool restore
+
+      - name: Compiler (avertissements traités comme des erreurs)
+        run: dotnet build QuoteBoosters.sln --configuration Release --no-restore -warnaserror
+
+      - name: Tests xUnit
+        run: >
+          dotnet test QuoteBoosters.sln --configuration Release --no-build
+          --logger "trx;LogFileName=resultats.trx" --results-directory TestResults
+
+      - name: Publier les résultats des tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-tests
+          path: TestResults/*.trx
+          if-no-files-found: ignore
+
+      # Échoue si une entité ou une configuration EF a changé sans migration associée.
+      # Aucune base n'est contactée : les valeurs ci-dessous servent seulement à démarrer l'API.
+      - name: Vérifier qu'aucune migration ne manque
+        env:
+          ConnectionStrings__Default: Host=localhost;Database=ci_non_utilisee
+          Jwt__Key: cle-factice-pour-la-ci-uniquement-0123456789abcdef
+        run: >
+          dotnet ef migrations has-pending-model-changes
+          --project src/QuoteBoosters.Infrastructure
+          --startup-project src/QuoteBoosters.Api
+          --configuration Release --no-build
